@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본 과학 학술시찰 매거진</title>
+<meta name="claude:search" content="9일간의 일본 과학교사 학술시찰(창원·오사카·고베·교토·나고야·도쿄·쓰쿠바)을 잡지처럼 읽는 여행 가이드. 날짜별로 시찰 장소와 숙소 소개, 관람 포인트, 수업 연결 아이디어를 담았고, 출발 전 준비물 체크리스트와 D-day 카운터, 겨울 날씨 정보가 있습니다. 흰 지면에 주홍색 띠를 쓴 매거진 레이아웃입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#16161a,#ecebe8);--mute:light-dark(#5d5d66,#a9a8a3);--line:light-dark(#e3e1dc,#2c2c2e);--red:#d7372b;--redink:light-dark(#b8281e,#ff7a6e);--soft:light-dark(#fbeeec,#2a1816);--card:light-dark(#f6f5f2,#1c1c1e);--sumi:light-dark(#16161a,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
+a{color:var(--redink)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
+/* cover */
+.cover{background:var(--red);color:#fff}
+.cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:44px 36px}
+.cover .kick{font-weight:700;opacity:.9}
+.cover h1{font-size:clamp(36px,6vw,58px);font-weight:900;margin:10px 0 14px;color:#fff}
+.cover p{margin:0 0 6px;max-width:34em}
+.dd{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.dd div{background:#fff;color:#16161a;padding:12px 16px;border-radius:4px}
+.dd b{display:block;font:900 30px/1.1 "Noto Serif KR",serif;color:var(--red)}
+.dd span{font-size:13.5px}
+#map{width:100%;height:auto;display:block}
+@media(max-width:820px){.cover .w{grid-template-columns:minmax(0,1fr)}}
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:clamp(30px,4.5vw,44px)}
+.sh p{margin:0;color:var(--mute)}
+/* prep */
+.prog{height:12px;background:var(--card);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:22px}
+.grp{background:var(--card);border-radius:6px;padding:18px 18px 10px}
+.grp h3{font-size:20px;margin-bottom:2px}
+.grp .when{font-size:13.5px;color:var(--redink);font-weight:700;margin-bottom:8px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.it input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--red)}
+.it span{flex:1}
+.it small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}
+.it.on span{text-decoration:line-through;color:var(--mute)}
+.btn{font:inherit;font-size:14.5px;padding:10px 16px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.btn:focus-visible,.it input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:26px}
+.wx div{border-top:3px solid var(--sumi);padding-top:8px}
+.wx b{font:900 24px "Noto Serif KR",serif}
+.wx small{display:block;color:var(--mute);font-size:13.5px}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px}
+/* days */
+.day{padding:0;border:0}
+.dhead{background:var(--sumi);color:#fff}
+.dhead .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end;padding-block:30px 26px}
+.dnum{font:900 clamp(64px,11vw,120px)/.85 "Noto Serif KR",serif;color:var(--red)}
+.dhead h2{font-size:clamp(28px,4.4vw,44px);color:#fff}
+.dhead .meta{color:#cfcfcf;margin-top:6px;font-size:15px}
+.tl{display:flex;flex-wrap:wrap;gap:6px 0;margin:18px 0 6px;font-size:14px}
+.tl span{padding:3px 10px 3px 0;margin-right:10px;border-right:1px solid var(--line)}
+.tl b{color:var(--redink);margin-right:4px}
+.dbody{padding-block:20px 50px}
+.lead{font-size:18px;max-width:46em;margin:6px 0 24px}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;padding:28px 0;border-top:1px solid var(--line)}
+.feat:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat:nth-child(even) .fl{order:2}
+@media(max-width:760px){.feat,.feat:nth-child(even){grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .fl{order:0}}
+.fl .time{font-weight:700;color:var(--redink);font-size:14.5px}
+.fl h3{font-size:clamp(24px,3.4vw,32px);margin:4px 0 4px}
+.fl .jp{color:var(--mute);font-size:14.5px}
+.fl .tag{display:inline-block;margin-top:12px;background:var(--soft);color:var(--redink);padding:3px 10px;border-radius:3px;font-size:13.5px;font-weight:700}
+.big{font:900 clamp(34px,5vw,48px)/1 "Noto Serif KR",serif;margin-top:18px;color:var(--ink)}
+.big small{display:block;font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-top:6px}
+.fr p{margin:0 0 12px}
+.fr ul{margin:0 0 14px;padding-left:20px}
+.fr li{margin-bottom:5px}
+.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.box div{background:var(--card);padding:12px 14px;border-radius:4px;font-size:15px}
+.box b{display:block;font-size:13.5px;color:var(--redink);margin-bottom:2px}
+.hotel{background:var(--soft);border-radius:6px;padding:20px 22px;margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.hotel svg{width:54px;height:54px}
+.hotel h3{font-size:22px}
+.hotel p{margin:6px 0 0}
+.hotel .k{font-size:13.5px;font-weight:700;color:var(--redink)}
+.free{border:2px solid var(--sumi);border-radius:6px;padding:18px 20px;margin-top:20px}
+.free h3{font-size:20px;margin-bottom:6px}
+.free ul{margin:0;padding-left:20px}
+/* journal */
+.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.jr div{border-top:3px solid var(--red);padding-top:10px}
+.jr h3{font-size:19px;margin-bottom:4px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<nav><div class="w" id="nav"><a href="#top">표지</a><a href="#prep">준비 체크</a></div></nav>
+
+<header class="cover" id="top"><div class="w">
+  <div>
+    <div class="kick">제21회 과학교사 학술시찰 · 2027년 1월 18일 ~ 26일</div>
+    <h1>겨울, 일본의 과학을 걷다</h1>
+    <p>창원에서 출발해 오사카·고베·교토·나고야·도쿄·쓰쿠바까지. 방사광가속기, 자기부상열차, 우주센터, 플라스마 장치를 9일 동안 만나는 여정을 한 권의 잡지로 엮었습니다.</p>
+    <div class="dd">
+      <div><b id="dday">D-30</b><span>창원 집결 1/18 12:15</span></div>
+      <div><b id="pct">0%</b><span>준비 체크 완료</span></div>
+      <div><b>16곳</b><span>시찰·견학 장소</span></div>
+    </div>
+  </div>
+  <svg id="map" viewBox="0 0 620 400" role="img" aria-label="창원에서 오사카, 고베, 교토, 나고야, 도쿄, 쓰쿠바로 이어지는 이동 경로">
+    <circle cx="470" cy="120" r="86" fill="#fff" opacity=".16"/>
+    <path d="M18 300 C40 270 70 262 92 280 C110 296 104 330 84 350 L30 360 Z" fill="#fff" opacity=".22"/>
+    <path d="M150 300 C200 270 250 262 300 262 C340 250 380 236 420 220 C470 196 510 170 545 128 C565 104 590 96 605 70 L612 110 C590 150 560 190 520 222 C480 252 440 272 400 286 C360 300 320 318 280 322 C240 330 200 340 170 336 Z" fill="#fff" opacity=".22"/>
+    <path d="M200 340 C230 352 268 352 290 342 L300 360 C270 372 228 372 196 360 Z" fill="#fff" opacity=".14"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+      <path d="M70 312 C140 330 220 330 286 300" stroke-dasharray="2 8"/>
+      <path d="M286 300 L262 298 M286 300 L300 286 L286 300 L344 290 L398 278 L536 212 L566 196"/>
+      <path d="M262 298 C250 278 255 262 272 262" stroke-dasharray="2 7"/>
+    </g>
+    <g font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700" fill="#fff">
+      <circle cx="70" cy="312" r="7" fill="#fff"/><text x="40" y="296">창원 1</text>
+      <circle cx="286" cy="300" r="7" fill="#fff"/><text x="268" y="330">오사카 2·3·4</text>
+      <circle cx="262" cy="298" r="5" fill="#fff"/><text x="196" y="286">고베 3·4</text>
+      <circle cx="272" cy="262" r="5" fill="#fff"/><text x="214" y="252">SPring-8 4</text>
+      <circle cx="300" cy="286" r="5" fill="#fff"/><text x="304" y="268">교토 5</text>
+      <circle cx="398" cy="278" r="7" fill="#fff"/><text x="384" y="308">나고야 5·6·7</text>
+      <circle cx="536" cy="212" r="7" fill="#fff"/><text x="520" y="244">도쿄 7·8·9</text>
+      <circle cx="566" cy="196" r="5" fill="#fff"/><text x="530" y="180">쓰쿠바 8</text>
+      <text x="150" y="350" font-size="13" font-weight="500" opacity=".9">✈ 김해 → 간사이 1/19</text>
+      <text x="410" y="372" font-size="13" font-weight="500" opacity=".9">✈ 나리타 → 인천 1/26</text>
+    </g>
+  </svg>
+</div></header>
+
+<section id="prep"><div class="w">
+  <div class="sh"><h2>출발 전 준비 체크</h2><p>안내자료(2026.12.11.) 기준 · 체크 내용은 이 기기 브라우저에 저장됩니다</p></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span id="cnt"></span><button class="btn" id="reset" type="button">체크 모두 해제</button></div>
+  <div class="groups" id="groups"></div>
+  <h3 style="margin-top:40px;font-size:22px">1월 하순 평년 기온 (최고 / 최저)</h3>
+  <div class="wx" id="wx"></div>
+  <p class="note">각 지역 1월 평년값을 반올림한 대략치입니다. 실제 예보는 출발 일주일 전 다시 확인하세요. 쓰쿠바는 내륙이라 아침 기온이 영하로 자주 내려갑니다.</p>
+</div></section>
+
+<main id="days"></main>
+
+<section id="journal"><div class="w">
+  <div class="sh"><h2>견문록, 미리 준비하기</h2><p>마감 2027년 2월 12일(금)</p></div>
+  <div class="jr">
+    <div><h3>주제는 좁고 깊게</h3><p>넓은 감상보다 하나의 주제를 깊게 쓰는 것을 권장합니다. 예: “SPring-8 마지막 겨울, 빛으로 원자를 보는 법”, “LNG −162°C가 만드는 에너지 이야기”, “1.17을 기억하는 도시의 방재 교육”.</p></div>
+    <div><h3>형식과 분량</h3><p>기행문, 수필, 시, 서간문 등 자유 형식. A4 2~3매이며 짧은 글 여러 편도 가능합니다. 김동영 선임 이메일로 제출합니다.</p><p style="margin:0">dongyoung8.kim@doosan.com</p></div>
+    <div><h3>사진은 고해상도로</h3><p>견문록 제작에 쓰이므로 원본 화질로 찍어 두세요. 시찰 후 사진 공유 드라이브가 안내됩니다. 촬영 금지 구역(연구소·기업 내부)은 현장 안내를 꼭 따르세요.</p></div>
+    <div><h3>매일 밤 5줄 메모</h3><p>본 것, 놀라운 숫자 하나, 수업에 쓸 아이디어 하나, 사진 번호, 한 줄 감상. 이 메모만 있으면 귀국 후 원고가 금방 나옵니다.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="w">일정은 「제21회 과학교사 학술시찰 일정표(27년 1월)」, 준비 사항은 「참가교사 안내자료」를 바탕으로 했고, 장소 소개는 각 기관 공개 자료를 조사해 정리했습니다. 현장 사정에 따라 일정과 관람 내용은 바뀔 수 있으니 인솔자 안내를 우선하세요.</div></footer>
+
+<script>
+{
+const KEY='jp-trip-2027-checks';
+const PREP=[
+ {h:'지금 바로',w:'D-30 ~ D-21',items:[
+  ['passport','여권 유효기간 확인','귀국일(1/26)까지 유효하고 서명란이 채워져 있는지 확인. 사본·사진 파일도 휴대폰에 보관'],
+  ['ktx','창원 가는 교통편 예매','서울역 KTX 205편(창원중앙역 11:22 도착) 권장. 2호차 셔틀 11:40 출발, 1호차는 창원종합버스터미널 11:50'],
+  ['return','인천공항 도착 후 귀가 교통 예약','1/26 16:40 인천 도착 후 해산. 입국·수하물에 1시간쯤 잡고 공항철도·리무진·KTX 시간 확인'],
+  ['school','학교 출장·복무 처리','출장 신청, 수업 교체, 방학 중 업무 인계']]},
+ {h:'출발 2주 전',w:'D-20 ~ D-8',items:[
+  ['vjw','Visit Japan Web 등록','입국 심사·세관 신고 QR을 미리 만들어 두면 간사이공항 수속이 빨라집니다. 단체 안내가 따로 있으면 그에 따르세요'],
+  ['roam','로밍 또는 eSIM 신청','공항 당일은 혼잡하니 앱·고객센터로 미리 신청'],
+  ['yen','엔화 환전','주거래 은행에서 미리. 음료·간식·선물 정도의 개인 경비. 소액 동전 지갑이 있으면 편합니다'],
+  ['card','해외 결제 카드·교통카드 준비','자유시간 이동용으로 모바일 Suica·ICOCA 또는 트래블 카드'],
+  ['study','장소별 예습 (이 잡지 읽기)','특히 SPring-8, 플라스마연구센터는 기본 원리를 알고 가면 훨씬 많이 보입니다']]},
+ {h:'짐 꾸리기',w:'D-7 ~ D-2',items:[
+  ['bag','캐리어 15kg 이하, 30% 비워두기','위탁수하물 허용 15kg. 선물·자료 넣을 공간 확보'],
+  ['day','시찰용 작은 가방(배낭)','매일 들고 다닐 필기구·물·보조배터리용'],
+  ['dress','단정한 캐주얼 복장·편한 구두','고등학교·기업 방문. 등산복·등산화·슬리퍼·반바지·운동복 금지'],
+  ['coat','방한용품','코트, 목도리, 장갑, 핫팩. 쓰쿠바·나고야 아침은 영하권'],
+  ['ear','개인 이어폰 (필수)','휴대폰 오디오 가이드용. 유선 이어폰 하나 더 있으면 안심'],
+  ['plug','일본용 110V 변환 플러그(A형 11자)','한국 충전기는 대부분 프리볼트라 플러그만 바꾸면 됩니다. 멀티탭 하나가 유용'],
+  ['med','상비약·장기 복용약','소화제, 진통제, 감기약, 밴드. 처방약은 원래 포장째'],
+  ['wash','세면도구·면도기','일본 호텔은 칫솔을 비치하지 않는 곳이 늘고 있습니다'],
+  ['note','필기도구·카메라·충전기','견문록용 사진은 고해상도로']]},
+ {h:'공항 규정',w:'1/19 김해공항',items:[
+  ['liq','액체류 100ml 이하, 1L 지퍼백 1개','지퍼를 완전히 잠그고 보안검색 때 따로 꺼내 제시'],
+  ['batt','보조배터리 100Wh 이하, 최대 2개, 기내만','위탁 금지. 단자는 절연테이프나 개별 지퍼백. 기내 선반 보관·사용·충전 금지(2027.1.1 IATA 개정)'],
+  ['knife','칼 달린 손톱깎이·맥가이버칼 위탁','라이터는 1개만 몸에 소지'],
+  ['tax','일본 면세 환급 방식 숙지','2026.11.1부터 출국 시 환급. 같은 매장 당일 세전 5,000엔 이상, 여권 제시. 귀국 때 수하물 위탁 전 세관 확인, 현금 환급 권장']]},
+ {h:'다녀와서',w:'~ 2027.2.12',items:[
+  ['photo','사진 공유 드라이브 업로드','안내되는 드라이브에 고해상도 원본'],
+  ['essay','견문록 원고 제출','A4 2~3매, 김동영 선임 이메일'],
+  ['refund','면세 물품 확인','면세 구매품은 일본 내에서 개봉·소비하지 않기']]}
+];
+const WX=[['창원',8,-2],['오사카',10,3],['고베',9,3],['교토',9,1],['나고야',9,1],['도쿄',10,1],['쓰쿠바',9,-3]];
+
+const H=(i,a)=>`<svg viewBox="0 0 54 54" aria-hidden="true"><rect x="12" y="8" width="30" height="40" fill="var(--red)"/><g fill="#fff">${[14,22,30].map(y=>[17,25,33].map(x=>`<rect x="${x}" y="${y}" width="4" height="5"/>`).join('')).join('')}</g><rect x="23" y="38" width="8" height="10" fill="#fff"/></svg>`;
+
+const DAYS=[
+{d:1,date:'1월 18일 월요일',city:'창원',sub:'출발 전야, 한국의 에너지 기술부터',
+ tl:[['12:15','게스트하우스 집결'],['13:10','특별세미나 1'],['14:20','두산에너빌리티 견학'],['17:20','특별세미나 2'],['18:20','오리엔테이션'],['18:50','환영 만찬']],
+ lead:'첫날은 국내에서 시작합니다. 일본의 과학기술을 보기 전에 우리 기술의 현재 위치를 먼저 확인하는 순서라, 이 날의 메모가 9일 내내 비교 기준이 됩니다.',
+ f:[
+ {t:'특별세미나 1 · 한국의 미래 에너지',j:'김만철 교수 · 60분',time:'13:10–14:10',tag:'강연',big:['60분','탄소중립 시대의 에너지 믹스'],
+  p:['원전, 가스터빈, 재생에너지, 수소가 어떻게 섞여 미래 전력망을 이룰지 큰 그림을 듣는 시간입니다. 바로 이어지는 공장 견학을 이해하는 지도 역할을 합니다.'],
+  pts:['들으면서 “우리나라 발전원별 비중” 숫자를 메모해 두면 일본(원전 재가동, LNG 의존)과 비교하기 좋습니다','질문 거리: 소형모듈원전(SMR)과 수소 혼소 터빈의 상용화 시점'],
+  box:[['수업 연결','통합과학 「발전과 신재생 에너지」, 물리학 「에너지 전환」']]},
+ {t:'두산에너빌리티 창원 본사 견학',j:'Doosan Enerbility · 경남 창원 성산구',time:'14:20–17:10',tag:'기업 견학',big:['약 3시간','국내 최대급 발전설비 제작 현장'],
+  p:['1962년 현대양행에서 출발해 한국중공업을 거쳐 두산이 된 국내 대표 발전설비 기업입니다. 창원 공장에서는 원자로 용기와 증기발생기 같은 원전 주기기, 대형 단조품, 가스터빈, 풍력 터빈을 만듭니다.'],
+  pts:['원전 주기기 : 국내외 원전의 원자로·증기발생기를 제작하고, 최근에는 SMR 주기기 제작으로 영역을 넓혔습니다','가스터빈 : 2019년 380MW급 대형 가스터빈을 국산화해 세계 다섯 번째 독자 개발국이 되었습니다','수소·풍력 : 수소 터빈과 해상풍력 터빈 개발도 진행 중입니다','공장 내부는 보통 촬영이 제한됩니다. 안내자 지시를 먼저 확인하세요'],
+  box:[['볼거리','수백 톤급 단조 프레스와 대형 구조물의 크기 자체가 압도적입니다'],['수업 연결','열역학 사이클(브레이턴·랭킨), 핵분열 에너지']]},
+ {t:'특별세미나 2 · 일본의 과학기술',j:'강철구 교수 · 60분',time:'17:20–18:20',tag:'강연',big:['27명','일본 출신 자연과학 노벨상 수상자(2025년까지, 외국 국적 포함)'],
+  p:['일본이 어떻게 기초과학 강국이 되었는지, 그리고 지금 어떤 고민을 하는지 듣는 시간입니다. 남은 8일의 견학을 꿰는 실이 됩니다.'],
+  pts:['메이지 시대 근대화, 이화학연구소(리켄) 설립, 대형 연구시설 투자 흐름을 정리해 두면 리켄·SPring-8·JAXA 견학이 한 줄로 이어집니다'],
+  box:[['미리 생각해 볼 질문','“연구 인프라”와 “과학관 문화” 중 무엇이 일본 과학의 저변을 만들었을까?']]}
+ ],
+ hotel:{n:'두산에너빌리티 게스트하우스',a:'경남 창원시 성산구 두산볼보로 55 · 055-259-2100',x:'본사 안의 숙소라 첫날 동선이 짧습니다. 다음 날 05:40 조식 후 바로 김해공항으로 출발하니 짐은 전날 밤에 완벽히 정리해 두세요. 여권은 작은 가방에.'}},
+
+{d:2,date:'1월 19일 화요일',city:'김해 → 오사카',sub:'바다를 건너 가스와 성(城)으로',
+ tl:[['05:40','조식·공항 이동'],['08:30','김해 출발'],['10:05','간사이공항 도착'],['13:00','오사카 가스 과학관'],['15:30','오사카성'],['19:30','호텔']],
+ lead:'바다를 메워 만든 간사이국제공항에 내려 남쪽 해안의 LNG 기지에서 에너지를, 시내 중심의 오사카성에서 역사를 봅니다. 하루 만에 미래와 과거를 오가는 날입니다.',
+ f:[
+ {t:'간사이국제공항',j:'関西国際空港 · KIX',time:'10:05 도착',tag:'이동',big:['1994년','바다 위 인공섬 공항 개항'],
+  p:['오사카만 앞바다 약 5km 지점에 세운 인공섬 공항입니다. 연약한 해저 지반 위에 섬을 쌓아 개항 이후에도 침하가 계속되어, 지반공학 사례로 자주 소개됩니다.'],
+  pts:['착륙 직전 창밖으로 연결 다리(스카이게이트 브리지)와 섬 전체 모양을 보세요','입국 심사는 Visit Japan Web QR을 미리 띄워 두면 빠릅니다'],
+  box:[['수업 연결','지구과학 「지반 침하·압밀」, 매립지와 액상화']]},
+ {t:'오사카 가스 과학관',j:'ガス科学館 · 大阪府高石市 (泉北製造所 내)',time:'13:00–15:00',tag:'에너지 과학관',big:['−162°C','천연가스를 액체로 만드는 온도'],
+  p:['오사카가스의 LNG 기지 안에 있는 기업 과학관입니다. 바다 건너 온 액화천연가스(LNG)가 다시 기체가 되어 도시로 가기까지의 과정을 실험과 전시로 보여 줍니다.'],
+  pts:['LNG는 기체 부피의 약 1/600 : 액화하면 대형 선박으로 대량 수송이 가능해지는 원리','초저온 실험 쇼 : 액화된 기체 속에서 꽃·고무공이 어떻게 변하는지 보여 주는 시연이 인기입니다','냉열 이용 : LNG를 기화시킬 때 나오는 차가운 에너지를 냉동창고·공기 분리에 다시 쓰는 기술','탄소중립 : 수소, 그리고 CO₂와 수소로 만드는 합성 메탄(e-메탄) 전시','견학 투어로 실제 LNG 탱크와 설비를 바라볼 수 있습니다'],
+  box:[['볼거리','바다 쪽으로 늘어선 대형 LNG 저장탱크'],['수업 연결','화학 「상태 변화·기체 법칙」, 통합과학 「화석연료와 탄소중립」']]},
+ {t:'오사카성',j:'大阪城 · 大阪市中央区',time:'15:30–17:00',tag:'역사 명소',big:['1583년','도요토미 히데요시 축성 시작'],
+  p:['도요토미 히데요시가 세운 성으로, 지금의 천수각은 1931년 시민 모금으로 철근콘크리트로 재건했습니다. 안은 역사박물관이고 꼭대기 8층이 전망대입니다.'],
+  pts:['거대한 성벽 돌 “다코이시(蛸石)”는 무게가 100톤을 넘는 것으로 알려져 있습니다. 운반 방법을 상상해 보세요','천수각 외벽의 금장 장식과 지붕 위 금빛 샤치호코(물고기 장식)','해 질 녘에는 성 주변 해자와 공원이 사진 찍기 좋습니다','겨울 공원은 바람이 세니 목도리 필수'],
+  box:[['수업 연결','지레·도르래와 거석 운반, 근대 콘크리트 재건 이야기']]}
+ ],
+ hotel:{n:'힐튼 오사카',a:'大阪市北区梅田 1-8-8 · JR 오사카역 앞',x:'우메다 중심, JR 오사카역 바로 앞에 있어 3박 동안 지하상가와 백화점을 걸어서 다닐 수 있습니다. 1/19~1/21 3박 연박이라 짐을 풀어 두기 좋습니다.'}},
+
+{d:3,date:'1월 20일 수요일',city:'오사카 · 고베',sub:'생명의 설계도와 일본 고교의 과학 수업',
+ tl:[['09:00','호텔 출발'],['10:00','리켄 BDR'],['13:00','점심'],['14:20','고즈고등학교'],['17:00','오사카 자유시간']],
+ lead:'오전에는 세계적인 생명과학 연구소, 오후에는 과학 중점 고등학교. 연구의 최전선과 교실 현장을 하루에 잇는, 교사에게 가장 실용적인 날입니다.',
+ f:[
+ {t:'리켄 생명기능과학연구센터 (BDR)',j:'理化学研究所 生命機能科学研究センター · 神戸ポートアイランド',time:'10:00–12:00',tag:'국립 연구소',big:['2018년','발생·재생·생명기능 연구 통합 출범'],
+  p:['일본 최대 기초과학 연구기관 리켄의 고베 거점입니다. 옛 발생재생과학종합연구센터(CDB) 등을 합쳐 만들었고, 세포 하나가 몸 전체가 되는 과정부터 분자 수준의 생명 현상까지 연구합니다.'],
+  pts:['오가노이드 : 줄기세포로 만든 미니 장기로 발생 과정을 재현하는 연구','재생의학의 역사 : 2014년 iPS 세포 유래 망막세포를 환자에게 이식한 세계 첫 임상연구가 이 연구 그룹에서 이루어졌습니다','이미징 : 살아 있는 세포를 실시간으로 보는 첨단 현미경 기술','고베 포트아일랜드는 병원·연구소·기업이 모인 바이오 클러스터입니다'],
+  box:[['질문 준비','연구자에게 “고등학생에게 추천하는 실험 주제”를 물어보세요'],['수업 연결','생명과학 「세포 분화·줄기세포」, 생명윤리 토론']]},
+ {t:'오사카 부립 고즈고등학교',j:'大阪府立高津高等学校 · 大阪市天王寺区',time:'14:20–16:20',tag:'학교 방문',big:['SSH','슈퍼 사이언스 하이스쿨 지정교'],
+  p:['문부과학성의 과학 중점 고교 제도인 SSH(Super Science High School)에 지정된 오사카의 전통 명문 공립고입니다. 일반 학과와 문리학과를 함께 운영하며 국내외 사이언스 투어, 과제연구가 특징입니다.'],
+  pts:['SSH는 우리의 과학중점학교와 비슷하지만 학생 과제연구 발표와 대학 연계가 핵심입니다','관찰 포인트 : 실험실 구성, 과제연구 주제 게시물, 학생 발표 방식','부 활동 참여율이 약 90%로 높고 화학부 등 과학 동아리가 활발합니다','단정한 복장 필수. 학생 얼굴이 나오는 사진은 허락을 받고 찍으세요'],
+  box:[['작은 선물','한국 학교 소개 엽서나 배지를 준비하면 교류에 좋습니다'],['비교 메모','수업 시간(50분), 과제연구 학년, 평가 방식']]}
+ ],
+ free:{t:'오사카 시내 자유시간 (17:00–21:00, 저녁 포함)',l:['우메다 스카이빌딩 공중정원 : 호텔에서 걸어서 갈 수 있는 야경 명소','도톤보리·난바 : 지하철 미도스지선으로 약 10분. 다코야키, 오코노미야키','그랜드 프런트 오사카 : 오사카역 직결, 늦게까지 여는 식당가','21:00까지 호텔 복귀, 다음 날 08:00 출발이니 무리하지 마세요']},
+ hotel:{n:'힐튼 오사카 (2박째)',a:'大阪市北区梅田 1-8-8',x:'자유시간 뒤 돌아오기 쉬운 위치입니다. 오사카역 주변 지하상가가 복잡하니 “힐튼 플라자” 방향 표지를 기억해 두세요.'}},
+
+{d:4,date:'1월 21일 목요일',city:'효고 · 고베',sub:'가장 밝은 빛, 그리고 지진을 기억하는 도시',
+ tl:[['08:00','호텔 출발'],['10:00','SPring-8'],['13:00','점심'],['14:10','사람과 방재 미래센터'],['16:30','고베항 지진 메모리얼 파크'],['20:00','호텔']],
+ lead:'이번 여행의 하이라이트. 세계 최고 성능 방사광가속기는 올여름 대개조를 위해 멈춥니다. 오후에는 1995년 한신·아와지 대지진의 기억을 마주합니다. 지진 32주기(1월 17일) 나흘 뒤입니다.',
+ f:[
+ {t:'SPring-8 대형 방사광 시설',j:'スプリングエイト · 兵庫県佐用町 播磨科学公園都市',time:'10:00–11:30',tag:'대형 가속기',big:['8 GeV','둘레 1,436m 저장링의 전자 에너지'],
+  p:['거의 빛의 속도로 도는 전자가 자석에서 휘어질 때 나오는 강력한 X선(방사광)으로 물질의 원자 구조를 보는 시설입니다. 1997년 가동 이후 단백질 구조, 신소재, 반도체, 문화재 분석까지 쓰이고 있습니다.'],
+  pts:['마지막 기회 : 리켄에 따르면 현 SPring-8은 2027년 여름 운전을 멈추고 약 1년간 SPring-8-II로 개조됩니다. 밝기는 100배 이상, 소비전력은 절반 가까이로 줄이는 계획입니다','이웃한 SACLA(약 700m)는 일본의 X선 자유전자레이저(XFEL)입니다','하야부사가 가져온 소행성 이토카와 입자도 여기서 분석했습니다','저장링이 너무 커서 언덕을 둘러싼 고리 모양 건물이 하늘에서 보입니다'],
+  box:[['미리 알고 가기','방사광 = 가속하는 전하가 내는 전자기파. 싱크로트론의 원리 한 장 정리'],['수업 연결','물리학 「전자기파·X선 회절」, 화학 「결정 구조」']]},
+ {t:'사람과 방재 미래센터',j:'人と防災未来センター · 神戸市中央区 HAT神戸',time:'14:10–16:10',tag:'방재 박물관',big:['6,434명','한신·아와지 대지진 희생자 (1995.1.17, M7.3)'],
+  p:['1995년 1월 17일 새벽 5시 46분의 대지진을 기록하고, 그 교훈을 방재 교육으로 잇는 시설입니다. 2002년 문을 열었습니다.'],
+  pts:['1.17 시어터 : 지진 순간을 재현한 영상은 강도가 높으니 마음의 준비를 하세요','지진 직후 거리를 재현한 디오라마와 실제 유품 전시','방재 미래관 : 남해 트로프 대지진 대비, 쓰나미·홍수 학습 체험','자원봉사 해설자 가운데 실제 피해자가 있어 생생한 증언을 들을 수 있습니다'],
+  box:[['수업 연결','지구과학 「판 구조·활성단층(노지마 단층)」, 안전교육'],['비교 메모','2016 경주·2017 포항 지진 이후 우리 학교 방재 교육과 비교']]},
+ {t:'고베항 지진 메모리얼 파크',j:'神戸港震災メモリアルパーク · メリケンパーク',time:'16:30–17:10',tag:'야외 유적',big:['60m','부서진 부두를 그대로 보존한 구간'],
+  p:['지진으로 무너지고 기울어진 메리켄 부두의 일부를 복구하지 않고 그대로 보존한 공원입니다. 땅이 얼마나 크게 움직였는지 눈으로 확인할 수 있습니다.'],
+  pts:['기울어진 가로등과 바다 쪽으로 밀려난 안벽 : 액상화와 측방유동의 현장','바로 옆 고베 포트타워와 해양박물관이 함께 보이는 해 질 녘 풍경','짧은 일정이니 사진은 보존 구간 → 항구 전경 순으로'],
+  box:[['수업 연결','액상화 실험(모래+물 페트병)과 연결하면 좋은 사진 자료']]}
+ ],
+ hotel:{n:'힐튼 오사카 (3박째)',a:'大阪市北区梅田 1-8-8',x:'다음 날 07:40 출발하고 숙소를 나고야로 옮깁니다. 이 날 밤 짐을 모두 싸 두세요.'}},
+
+{d:5,date:'1월 22일 금요일',city:'교토 → 나고야',sub:'금빛 누각, 일본 최초의 X선 사진, 쓰레기로 만드는 전기',
+ tl:[['07:40','호텔 출발(체크아웃)'],['09:00','금각사'],['10:30','시마즈제작소 창업기념관'],['13:40','서스테이나 교토'],['18:00','나고야 저녁']],
+ lead:'천년 고도 교토에서 전통, 과학기업의 뿌리, 순환 자원 기술을 차례로 봅니다. 저녁에는 나고야로 이동합니다.',
+ f:[
+ {t:'금각사 (로쿠온지)',j:'金閣寺 · 鹿苑寺 · 京都市北区',time:'09:00–10:00',tag:'세계유산',big:['1397년','아시카가 요시미쓰의 별장으로 건립'],
+  p:['연못에 비치는 금빛 누각으로 유명한 사찰로, 「고도 교토의 문화재」의 하나로 세계유산에 등재되었습니다. 지금의 건물은 1950년 방화로 소실된 뒤 1955년 재건한 것입니다.'],
+  pts:['2·3층 외벽에 금박이 입혀져 있습니다. 얇게 펴지는 금의 연성(금 1g을 약 0.5m²까지 펼 수 있음)을 이야기하기 좋습니다','아침 겨울 햇빛에 비치는 쿄코치(경호지) 반영 사진이 최고의 장면','한 방향 관람 동선이라 사진 포인트를 놓치지 않게 앞쪽에서 찍으세요'],
+  box:[['수업 연결','금속의 성질(연성·전성), 빛의 반사']]},
+ {t:'시마즈제작소 창업기념관',j:'島津製作所 創業記念資料館 · 京都市中京区 木屋町二条',time:'10:30–12:00',tag:'과학기업 박물관',big:['1896년','일본 최초 X선 사진 촬영 성공'],
+  p:['1875년 시마즈 겐조가 이곳에서 이화학기기 제작을 시작했습니다. 창업 당시 건물을 그대로 쓰는 자료관으로, 메이지 시대 학교 실험기구부터 X선 장치까지 일본 과학교육의 역사가 담겨 있습니다.'],
+  pts:['뢴트겐의 X선 발견(1895) 다음 해에 교토의 학자와 함께 X선 사진 촬영에 성공했습니다','메이지 학교에 보급한 물리·화학 실험기구 : 지금 우리 실험실 기구의 조상들','GS 배터리의 “GS”는 2대 시마즈 겐조(Genzo Shimadzu)의 머리글자입니다','2002년 노벨 화학상 다나카 고이치는 이 회사 연구원이었습니다(단백질 질량분석)'],
+  box:[['교사에게 특히','교과서 속 실험기구의 원형을 보는 곳. 사진을 많이 찍어 수업 도입 자료로'],['수업 연결','과학사, X선의 발견, 질량분석법']]},
+ {t:'서스테이나 교토',j:'さすてな京都 · 南部クリーンセンター 環境学習施設 · 伏見区',time:'13:40–15:40',tag:'환경 시설',big:['2019년','소각+바이오가스 복합 청소공장 가동'],
+  p:['교토시 남부 청소공장에 붙은 환경학습 시설입니다. 일반 쓰레기 소각에 더해, 음식물 같은 생물성 쓰레기를 발효시켜 메탄(바이오가스)을 얻고, 그 열과 가스로 발전하는 시스템을 볼 수 있습니다.'],
+  pts:['쓰레기 분류 기계 → 바이오가스화 → 소각·발전으로 이어지는 공정을 창 너머로 관찰','교토의정서(1997)의 도시답게 “버리지 않는 도시” 정책을 함께 소개합니다','현재 5층 전망대는 낙뢰로 승강기가 멈춰 이용이 제한되어 있다고 공지되어 있습니다(2026년 11월 교토시 자료)','수요일 휴관 시설이지만 우리는 금요일 방문이라 문제없습니다'],
+  box:[['수업 연결','생명과학 「미생물과 발효」, 통합과학 「에너지 전환·자원 순환」']]}
+ ],
+ hotel:{n:'나고야 메리어트 아소시아 호텔',a:'名古屋市中村区名駅 1-1-4 · JR 센트럴 타워즈 내',x:'나고야역 바로 위 고층 호텔이라 비가 와도 이동이 편하고, 객실에서 시내 야경이 넓게 보입니다. 1/22~1/23 2박.'}},
+
+{d:6,date:'1월 23일 토요일',city:'나고야',sub:'시속 603km와 세계 최대 플라네타륨',
+ tl:[['09:00','호텔 출발'],['10:00','리니어 철도관'],['13:10','FUJI 나고야 과학관'],['16:00','시내 자유시간'],['18:10','저녁']],
+ lead:'일본 고속철도 기술의 역사와 미래, 그리고 일본에서 가장 크고 인기 있는 과학관을 봅니다. 과학관 운영 노하우를 배워 가기 좋은 날입니다.',
+ f:[
+ {t:'리니어 철도관 (SCMAGLEV and Railway Park)',j:'リニア・鉄道館 · 名古屋市港区 金城ふ頭',time:'10:00–11:30',tag:'교통 박물관',big:['603 km/h','초전도 자기부상열차 세계 최고 속도 (2015)'],
+  p:['JR도카이가 2011년 연 철도 박물관입니다. 증기기관차부터 역대 신칸센, 초전도 자기부상열차(리니어)까지 실물 차량이 늘어선 거대한 홀이 압권입니다.'],
+  pts:['초전도 리니어 MLX01 실물 : 초전도 자석과 지상 코일의 반발·흡인으로 약 10cm 떠서 달립니다','신칸센 시험차 300X(1996년 443km/h 기록)와 0계·100계 신칸센','리니어 주오 신칸센 계획 : 도쿄~나고야를 약 40분에 잇는 노선을 건설 중입니다','대형 철도 디오라마와 운전 시뮬레이터(별도 요금·추첨일 수 있음)'],
+  box:[['수업 연결','물리학 「전자기 유도·초전도·마이스너 효과」, 자석 부상 시연'],['사진 팁','홀 입구 정면에서 세 대의 상징 차량을 한 컷에']]},
+ {t:'FUJI 나고야 과학관 (나고야시 과학관)',j:'FUJIなごや科学館 · 名古屋市中区 白川公園',time:'13:10–15:40',tag:'종합 과학관',big:['35m','기네스 인증 세계 최대급 플라네타륨 돔'],
+  p:['나고야시 과학관이 2026년 4월부터 명명권 계약으로 “FUJI 나고야 과학관”이 되었습니다. 연간 약 130만 명이 찾는 일본 대표 과학관으로, 거대한 공 모양 건물 안에 플라네타륨이 들어 있습니다.'],
+  pts:['FUJI 스카이돔(플라네타륨) : 내경 35m. 해설자가 생방송으로 진행하는 프로그램이 특징입니다','극한 랩 : 영하 30°C 방에서 오로라 영상을 보는 체험','토네이도 랩 : 높이 9m 인공 회오리','방전 랩 : 대형 테슬라 코일의 굉음과 번개','야외에는 H-II 로켓 실물이 서 있습니다','대형 체험관은 시간 지정 정리권제라 입장하자마자 확인하세요'],
+  box:[['교사에게 특히','상설 전시 해설 카드 디자인, 시연 운영 방식을 수업에 응용'],['수업 연결','지구과학 「천체·기상」, 물리학 「정전기·방전」']]}
+ ],
+ free:{t:'나고야 시내 자유시간 (16:00–18:00)',l:['과학관 바로 옆 사카에 지구 : 오아시스21(유리 지붕 “물의 우주선”), 나고야 TV 타워(주부전력 MIRAI TOWER)','오스 상점가 : 지하철 한 정거장, 전자부품·중고 상점과 길거리 음식','나고야 명물 : 히쓰마부시(장어덮밥), 미소카쓰, 데바사키(닭날개)','18:10 저녁 집합, 이후 도보 또는 버스로 호텔']},
+ hotel:{n:'나고야 메리어트 아소시아 호텔 (2박째)',a:'名古屋市中村区名駅 1-1-4',x:'다음 날 신칸센으로 도쿄 이동. 캐리어는 버스·신칸센 짐칸 규정을 따르니 인솔자 안내를 확인하세요.'}},
+
+{d:7,date:'1월 24일 일요일',city:'나고야 → 도쿄',sub:'방직기에서 자동차로, 그리고 일본의 자연사',
+ tl:[['09:20','호텔 출발'],['09:30','토요타 산업기술기념관'],['12:20','신칸센(시나가와 13:49)'],['14:40','국립과학박물관'],['17:40','호텔 체크인'],['18:40','도쿄 자유시간']],
+ lead:'일본 제조업의 출발점에서 아침을 열고, 신칸센으로 약 1시간 반을 달려 도쿄 우에노의 국립과학박물관에 닿습니다. 가장 이동이 많은 날입니다.',
+ f:[
+ {t:'토요타 산업기술기념관',j:'トヨタ産業技術記念館 · 名古屋市西区 則武新町',time:'09:30–11:15',tag:'산업 박물관',big:['1924년','도요다 사키치 G형 자동직기 완성'],
+  p:['토요타 그룹의 발상지인 옛 도요다 방직 공장 건물(붉은 벽돌)을 그대로 살린 박물관입니다. 섬유기계관과 자동차관 두 축으로 “모노즈쿠리(물건 만들기)” 정신을 보여 줍니다.'],
+  pts:['섬유기계관 : 실을 잣고 천을 짜는 기계가 실제로 돌아가는 시연. 굉음과 속도가 인상적입니다','G형 자동직기 : 실이 끊어지면 자동으로 멈추는 장치가 토요타 생산방식 “자働화”의 뿌리입니다','자동차관 : 1936년 토요다 AA형 복원차부터 생산 라인 로봇까지','시연 시간표를 입구에서 확인하면 효율적으로 볼 수 있습니다'],
+  box:[['수업 연결','기술·가정 「생산 기술」, 물리학 「동력 전달·기어」'],['비교 메모','두산에너빌리티(1일차)와 일본 제조업 문화 비교']]},
+ {t:'신칸센 이동',j:'東海道新幹線 · 名古屋 → 品川',time:'12:20–13:49',tag:'이동',big:['약 1.5시간','나고야–시나가와 약 340km'],
+  p:['차 안에서 점심을 먹습니다. 맑은 날이면 E석 쪽(산 쪽) 창밖으로 후지산이 보이는 구간을 지나니 좌석을 확인해 두세요.'],
+  pts:['후지산은 시즈오카 부근, 출발 후 약 40~60분 사이','에키벤(역 도시락) 포장지는 좋은 기념품입니다'],
+  box:[['수업 연결','신칸센 속도·가속도 측정(휴대폰 센서 앱으로 직접 기록)']]},
+ {t:'국립과학박물관 (우에노)',j:'国立科学博物館 · 東京都台東区 上野公園',time:'14:40–17:00',tag:'국립 박물관',big:['1877년','일본에서 가장 오래된 박물관 중 하나'],
+  p:['일본의 자연사와 과학기술사를 다루는 국립 박물관입니다. 일본관(1931년 건물, 국가 중요문화재)과 지구관 두 건물로 이루어져 있습니다.'],
+  pts:['지구관 : 공룡 골격 전시와 “지구 생명사” 전시, 대형 포유류 박제가 가득한 “지구의 생명” 코너','일본관 : 일본 열도의 형성, 후타바사우루스(후타바스즈키류) 골격, 충견 하치코 박제','과학기술 코너 : 일본 최초의 컴퓨터·제로센 등 기술사 실물','시어터 36○ : 지름 12.8m 구형 스크린에 둘러싸이는 영상','2시간 남짓이라 지구관 → 일본관 순서로 핵심만'],
+  box:[['수업 연결','지구과학 「지질 시대·화석」, 생명과학 「진화·생물 다양성」']]}
+ ],
+ free:{t:'도쿄 시내 자유시간 (18:40–21:00, 저녁 포함)',l:['도쿄도청 전망실 : 호텔 바로 옆, 무료 입장. 맑으면 야경 너머 후지산 실루엣(운영 시간은 당일 확인)','신주쿠역 서쪽 출구 오모이데요코초 : 꼬치구이 골목','신주쿠 남쪽 출구 쇼핑가, 대형 서점(기노쿠니야)','신주쿠역은 매우 복잡하니 “서쪽 출구(西口)” 표지만 따라 호텔로']},
+ hotel:{n:'게이오 플라자 호텔 도쿄 · 남관',a:'東京都新宿区西新宿 2-2-1 · 신주쿠역 서쪽 출구 도보 약 5분',x:'1971년 문을 연 일본 최초의 초고층 호텔로, 남관(사우스 타워)에 묵습니다. 도청과 마주 보고 있어 야경이 좋습니다. 1/24~1/25 2박.'}},
+
+{d:8,date:'1월 25일 월요일',city:'도쿄 · 쓰쿠바',sub:'우주와 플라스마, 연구학원도시의 하루',
+ tl:[['08:25','호텔 출발'],['10:00','JAXA 쓰쿠바 우주센터'],['12:30','점심'],['14:00','쓰쿠바대 플라스마연구센터'],['17:30','도쿄 저녁']],
+ lead:'국가 계획으로 연구기관을 모아 만든 쓰쿠바 연구학원도시에서 우주 개발과 핵융합 연구를 봅니다. 마지막 시찰일이자 가장 “실험실다운” 하루입니다.',
+ f:[
+ {t:'JAXA 쓰쿠바 우주센터',j:'筑波宇宙センター · 茨城県つくば市',time:'10:00–12:00',tag:'우주 연구',big:['1972년','일본 우주 개발의 중심 기지 개소'],
+  p:['일본 우주항공연구개발기구(JAXA)의 핵심 거점입니다. 인공위성 개발·시험, 국제우주정거장 일본 실험동 “기보(きぼう)” 운용, 우주비행사 훈련이 이뤄집니다.'],
+  pts:['전시관 스페이스 돔 : 기보 실물 크기 모형, 역대 인공위성 시험모델','야외의 H-II 로켓 실물(전장 약 50m)을 꼭 올려다보세요','가이드 투어로 기보 운용관제실(창 너머) 등을 볼 수 있습니다','하야부사·하야부사2 소행성 탐사 전시는 4일차 SPring-8 분석과 연결됩니다'],
+  box:[['수업 연결','물리학 「원운동·인공위성 궤도」, 지구과학 「태양계 탐사」'],['기념품','전시관 숍의 우주식(아이스크림 등)은 학생 선물로 인기']]},
+ {t:'쓰쿠바대학 플라스마연구센터',j:'筑波大学 プラズマ研究センター · つくば市 天王台',time:'14:00–15:30',tag:'대학 연구소',big:['GAMMA 10','세계 최대급 탠덤 미러형 플라스마 장치'],
+  p:['자기장 “거울”로 플라스마를 가두는 GAMMA 10/PDX 장치를 운영하는 연구센터입니다. 핵융합로의 벽이 받는 열과 입자를 재현하는 연구(다이버터 모의)로 국제 핵융합 연구에 기여합니다.'],
+  pts:['플라스마 = 물질의 제4상태. 태양과 형광등, 번개가 모두 플라스마입니다','자기 거울 : 자기장이 강한 양 끝에서 하전 입자가 반사되는 원리','한국 KSTAR(토카막)와 가두는 방식이 어떻게 다른지 비교해 보세요','장치 길이만 수십 미터. 진공 용기와 코일 배치를 사진으로 남기세요'],
+  box:[['미리 알고 가기','로런츠 힘과 하전 입자의 나선 운동 한 장 정리'],['수업 연결','물리학 「전자기력·핵융합」, 통합과학 「미래 에너지」']]}
+ ],
+ hotel:{n:'게이오 플라자 호텔 도쿄 · 남관 (2박째)',a:'東京都新宿区西新宿 2-2-1',x:'마지막 밤. 면세품 영수증과 여권을 한곳에 모으고, 보조배터리는 기내 가방으로 옮겨 두세요.'}},
+
+{d:9,date:'1월 26일 화요일',city:'도쿄 → 인천',sub:'나리타에서 집으로',
+ tl:[['10:00','아침 식사 후 호텔 출발'],['11:30','나리타공항 도착·출국 수속'],['14:00','나리타 출발'],['16:40','인천공항 도착·해산']],
+ lead:'인천행 그룹은 오전 10시에 호텔을 나섭니다. 체크아웃 전 아침 시간이 조금 여유로우니 짐 정리와 면세품 확인을 마쳐 두세요.',
+ f:[
+ {t:'나리타국제공항 출국',j:'成田国際空港 · 千葉県成田市',time:'11:30 도착 · 14:00 출발',tag:'귀국',big:['2026.11~','일본 면세 “출국 시 환급” 방식'],
+  p:['올해부터 일본 면세가 사후 환급으로 바뀌었습니다. 수하물을 맡기기 전에 세관 면세 확인 절차를 먼저 거쳐야 하니 공항에서 시간을 넉넉히 잡으세요.'],
+  pts:['순서 : 세관 단말기에서 여권과 면세품 확인 → 수하물 위탁 → 출국 심사 → 현금 환급 키오스크','현금 환급 권장(시행 초기라 카드 환급 오류가 잦다는 안내)','남은 엔화 동전은 공항 편의점에서 쓰기','16:40 인천공항 도착 후 해산'],
+  box:[['잊지 말기','숙소에 충전기, 변환 플러그 두고 오지 않기'],['다음 할 일','사진 업로드, 견문록 2월 12일 마감']]}
+ ]}
+];
+
+const esc=s=>String(s);
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+document.getElementById('groups').innerHTML=PREP.map(g=>`<div class="grp"><h3>${g.h}</h3><div class="when">${g.w}</div>${g.items.map(([id,t,s])=>`<label class="it${st[id]?' on':''}" for="c-${id}"><input type="checkbox" id="c-${id}" data-k="${id}"${st[id]?' checked':''}><span>${t}<small>${s}</small></span></label>`).join('')}</div>`).join('');
+document.getElementById('wx').innerHTML=WX.map(([c,h,l])=>`<div><small>${c}</small><b>${h}° / ${l}°</b></div>`).join('');
+
+const all=PREP.flatMap(g=>g.items);
+const upd=()=>{const n=all.filter(i=>st[i[0]]).length,p=Math.round(n/all.length*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';document.getElementById('cnt').textContent=`${all.length}개 중 ${n}개 완료`};
+document.getElementById('groups').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;e.target.closest('.it').classList.toggle('on',e.target.checked);save();upd()});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('#groups input').forEach(i=>{i.checked=false;i.closest('.it').classList.remove('on')});upd()});
+upd();
+
+const now=new Date(),dep=new Date(2027,0,18),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dd=Math.round((dep-t0)/864e5);
+document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-DAY':dd>-9?`여행 ${1-dd}일차`:'다녀왔어요';
+
+document.getElementById('days').innerHTML=DAYS.map(D=>`<section class="day" id="day${D.d}">
+<div class="dhead"><div class="w"><div class="dnum">${D.d}</div><div><div class="meta">${D.date} · ${D.city}</div><h2>${D.sub}</h2></div></div></div>
+<div class="w dbody"><div class="tl">${D.tl.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</div>
+<p class="lead">${D.lead}</p>
+<div>${D.f.map(f=>`<article class="feat"><div class="fl"><div class="time">${f.time}</div><h3>${f.t}</h3><div class="jp">${f.j}</div><span class="tag">${f.tag}</span><div class="big">${f.big[0]}<small>${f.big[1]}</small></div></div>
+<div class="fr">${f.p.map(x=>`<p>${x}</p>`).join('')}<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="box">${f.box.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></article>`).join('')}</div>
+${D.free?`<div class="free"><h3>${D.free.t}</h3><ul>${D.free.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+${D.hotel?`<div class="hotel">${H()}<div><div class="k">오늘의 숙소</div><h3>${D.hotel.n}</h3><p style="color:var(--mute);font-size:14.5px">${D.hotel.a}</p><p>${D.hotel.x}</p></div></div>`:''}
+</div></section>`).join('');
+
+document.getElementById('nav').insertAdjacentHTML('beforeend',DAYS.map(D=>`<a href="#day${D.d}">${D.d}일 ${D.city.split(' ')[0]}</a>`).join('')+'<a href="#journal">견문록</a>');
+
+addEventListener('claude:export',e=>e.detail.setRows('#groups',all.map(([id,t,s])=>({'항목':t,'설명':s,'완료':st[id]?'예':'아니오'}))));
+}
+</script>
+</body>
+</html>
