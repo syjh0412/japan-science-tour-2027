@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일본 과학 학술시찰 매거진</title>
-<meta name="claude:search" content="9일간의 일본 과학교사 학술시찰(창원·오사카·고베·교토·나고야·도쿄·쓰쿠바)을 잡지처럼 읽는 여행 가이드. 날짜별로 시찰 장소와 숙소 소개, 관람 포인트, 수업 연결 아이디어를 담았고, 출발 전 준비물 체크리스트와 D-day 카운터, 겨울 날씨 정보가 있습니다. 흰 지면에 주홍색 띠를 쓴 매거진 레이아웃입니다.">
+<meta name="claude:search" content="슬라이드처럼 한 장씩 넘겨 보는 9일간의 일본 과학교사 학술시찰(창원·오사카·고베·교토·나고야·도쿄·쓰쿠바)을 잡지처럼 읽는 여행 가이드. 날짜별로 시찰 장소와 숙소 소개, 관람 포인트, 수업 연결 아이디어를 담았고, 출발 전 준비물 체크리스트와 D-day 카운터, 겨울 날씨 정보가 있습니다. 흰 지면에 주홍색 띠를 쓴 매거진 레이아웃입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -12,16 +12,33 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.85 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{height:100%;overflow:hidden}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding-bottom:76px;border:0}
+.slide>.in{margin:auto 0;width:100%}
+.slide.day .dhead{flex:1 1 auto;display:flex;align-items:flex-end;min-height:40%}.slide.day .dhead .w{width:100%}.slide.day .dbody{margin:0 auto}
+.crumb{font-size:15px;font-weight:700;color:var(--redink);margin-bottom:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:8px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar .pg{flex:1;text-align:center;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .pg b{color:var(--redink)}
+.bar .btn{min-width:44px;font-weight:700}
+.bar .nx{background:var(--red);color:#fff;border-color:var(--red)}
+.pbar{position:fixed;left:0;top:0;height:4px;background:var(--red);z-index:10;width:0;transition:width .25s}
+#menu{position:fixed;inset:0 0 64px 0;z-index:8;background:var(--bg);overflow-y:auto;padding:28px 0}
+#menu[hidden]{display:none}
+#menu h2{font-size:28px;margin-bottom:14px}
+#menu ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 28px}
+#menu li button{width:100%;text-align:start;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;color:var(--ink);cursor:pointer}
+#menu li button:hover,#menu li button:focus-visible{color:var(--redink);outline:none}
+#menu li.dh button{font-weight:900;border-bottom:2px solid var(--ink);margin-top:10px}
+#menu li.cur button{color:var(--redink);font-weight:700}
+.hint{font-size:14px;opacity:.85;margin-top:22px}
 h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
 a{color:var(--redink)}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
 .scroll{overflow-x:auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .w{display:flex;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:12px 10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px;border-bottom:3px solid transparent}
-nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
 /* cover */
 .cover{background:var(--red);color:#fff}
 .cover .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:44px 36px}
@@ -35,7 +52,7 @@ nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
 #map{width:100%;height:auto;display:block}
 @media(max-width:820px){.cover .w{grid-template-columns:minmax(0,1fr)}}
 /* sections */
-section{padding:56px 0;border-bottom:1px solid var(--line)}
+section{padding:48px 0}
 .sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .sh h2{font-size:clamp(30px,4.5vw,44px)}
 .sh p{margin:0;color:var(--mute)}
@@ -59,7 +76,7 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 .wx small{display:block;color:var(--mute);font-size:15px}
 .note{font-size:15px;color:var(--mute);margin-top:8px}
 /* days */
-.day{padding:0;border:0}
+.day{padding:0}
 .dhead{background:var(--sumi);color:#fff}
 .dhead .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end;padding-block:30px 26px}
 .dnum{font:900 clamp(64px,11vw,120px)/.85 "Noto Serif KR",serif;color:var(--red)}
@@ -70,7 +87,7 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 .tl b{color:var(--redink);min-width:3.2em;font-variant-numeric:tabular-nums}
 .dbody{padding-block:20px 50px;max-width:940px}
 .lead{font-size:20px;line-height:1.8;max-width:38em;margin:8px 0 30px;font-weight:500}
-.feat{max-width:860px;padding:34px 0 38px;border-top:2px solid var(--ink)}
+.feat{max-width:900px;margin:0 auto;padding:8px 0 10px}
 .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end;margin-bottom:20px}
 @media(max-width:600px){.fl{grid-template-columns:minmax(0,1fr)}}
 .fl .time{font-weight:700;color:var(--redink);font-size:16px}
@@ -88,12 +105,12 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 .box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .box div{background:var(--card);padding:16px 18px;border-radius:6px;font-size:16px;line-height:1.7}
 .box b{display:block;font-size:14.5px;color:var(--redink);margin-bottom:2px}
-.hotel{background:var(--soft);border-radius:8px;padding:24px 26px;margin-top:30px;max-width:860px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.hotel{background:var(--soft);border-radius:8px;padding:24px 26px;margin-top:20px;max-width:900px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
 .hotel svg{width:54px;height:54px}
 .hotel h3{font-size:22px}
 .hotel p{margin:8px 0 0;max-width:46em}
 .hotel .k{font-size:14.5px;font-weight:700;color:var(--redink)}
-.free{max-width:860px;border:2px solid var(--ink);border-radius:6px;padding:18px 20px;margin-top:20px}
+.free{max-width:900px;border:2px solid var(--ink);border-radius:6px;padding:18px 20px;margin-top:20px}
 .free h3{font-size:20px;margin-bottom:6px}
 .free ul{margin:0;padding-left:20px}.free li{margin-bottom:6px}
 /* journal */
@@ -104,9 +121,9 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
 </style>
 </head>
 <body>
-<nav><div class="w" id="nav"><a href="#top">표지</a><a href="#prep">준비 체크</a></div></nav>
-
-<header class="cover" id="top"><div class="w">
+<div class="pbar" id="pbar"></div>
+<div id="deck">
+<section class="slide cover" id="top"><div class="w in">
   <div>
     <div class="kick">제21회 과학교사 학술시찰 · 2027년 1월 18일 ~ 26일</div>
     <h1>겨울, 일본의 과학을 걷다</h1>
@@ -140,21 +157,22 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
       <text x="410" y="372" font-size="13" font-weight="500" opacity=".9">✈ 나리타 → 인천 1/26</text>
     </g>
   </svg>
-</div></header>
+<p class="hint">→ 키, 화면 밀기, 아래 버튼으로 한 장씩 넘겨 보세요. ☰ 목차에서 원하는 날로 바로 갈 수 있어요.</p>
+</div></section>
 
-<section id="prep"><div class="w">
+<section class="slide" id="prep"><div class="w in">
   <div class="sh"><h2>출발 전 준비 체크</h2><p>안내자료(2026.12.11.) 기준 · 체크 내용은 이 기기 브라우저에 저장됩니다</p></div>
   <div class="prog"><i id="bar"></i></div>
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span id="cnt"></span><button class="btn" id="reset" type="button">체크 모두 해제</button></div>
   <div class="groups" id="groups"></div>
-  <h3 style="margin-top:40px;font-size:22px">1월 하순 평년 기온 (최고 / 최저)</h3>
+</div></section>
+<section class="slide" id="weather"><div class="w in">
+  <div class="sh"><h2>1월 하순 날씨</h2><p>평년 최고 / 최저 기온</p></div>
   <div class="wx" id="wx"></div>
   <p class="note">각 지역 1월 평년값을 반올림한 대략치입니다. 실제 예보는 출발 일주일 전 다시 확인하세요. 쓰쿠바는 내륙이라 아침 기온이 영하로 자주 내려갑니다.</p>
 </div></section>
 
-<main id="days"></main>
-
-<section id="journal"><div class="w">
+<section class="slide" id="journal"><div class="w in">
   <div class="sh"><h2>견문록, 미리 준비하기</h2><p>마감 2027년 2월 12일(금)</p></div>
   <div class="jr">
     <div><h3>주제는 좁고 깊게</h3><p>넓은 감상보다 하나의 주제를 깊게 쓰는 것을 권장합니다. 예: “SPring-8 마지막 겨울, 빛으로 원자를 보는 법”, “LNG −162°C가 만드는 에너지 이야기”, “1.17을 기억하는 도시의 방재 교육”.</p></div>
@@ -162,9 +180,11 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
     <div><h3>사진은 고해상도로</h3><p>견문록 제작에 쓰이므로 원본 화질로 찍어 두세요. 시찰 후 사진 공유 드라이브가 안내됩니다. 촬영 금지 구역(연구소·기업 내부)은 현장 안내를 꼭 따르세요.</p></div>
     <div><h3>매일 밤 5줄 메모</h3><p>본 것, 놀라운 숫자 하나, 수업에 쓸 아이디어 하나, 사진 번호, 한 줄 감상. 이 메모만 있으면 귀국 후 원고가 금방 나옵니다.</p></div>
   </div>
+  <p class="note" style="margin-top:36px">일정은 「제21회 과학교사 학술시찰 일정표(27년 1월)」, 준비 사항은 「참가교사 안내자료」를 바탕으로 했고, 장소 소개는 각 기관 공개 자료를 조사해 정리했습니다. 현장 사정에 따라 일정과 관람 내용은 바뀔 수 있으니 인솔자 안내를 우선하세요.</p>
 </div></section>
-
-<footer><div class="w">일정은 「제21회 과학교사 학술시찰 일정표(27년 1월)」, 준비 사항은 「참가교사 안내자료」를 바탕으로 했고, 장소 소개는 각 기관 공개 자료를 조사해 정리했습니다. 현장 사정에 따라 일정과 관람 내용은 바뀔 수 있으니 인솔자 안내를 우선하세요.</div></footer>
+</div>
+<div id="menu" hidden><div class="w"><h2>목차</h2><ol id="toc"></ol></div></div>
+<div class="bar"><button class="btn" id="prev" type="button" aria-label="이전">←</button><button class="btn" id="mbtn" type="button" aria-expanded="false">☰ 목차</button><div class="pg" id="pg"></div><button class="btn nx" id="next" type="button" aria-label="다음">→</button></div>
 
 <script>
 {
@@ -377,17 +397,46 @@ const now=new Date(),dep=new Date(2027,0,18),t0=new Date(now.getFullYear(),now.g
 const dd=Math.round((dep-t0)/864e5);
 document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-DAY':dd>-9?`여행 ${1-dd}일차`:'다녀왔어요';
 
-document.getElementById('days').innerHTML=DAYS.map(D=>`<section class="day" id="day${D.d}">
+const hotelHTML=D=>`<div class="hotel">${H()}<div><div class="k">오늘의 숙소</div><h3>${D.hotel.n}</h3><p style="color:var(--mute);font-size:15px">${D.hotel.a}</p><p>${D.hotel.x}</p></div></div>`;
+const crumb=D=>`<div class="crumb">${D.d}일차 · ${D.date} · ${D.city}</div>`;
+document.getElementById('journal').insertAdjacentHTML('beforebegin',DAYS.map(D=>`<section class="slide day" id="day${D.d}" data-t="${D.city}">
 <div class="dhead"><div class="w"><div class="dnum">${D.d}</div><div><div class="meta">${D.date} · ${D.city}</div><h2>${D.sub}</h2></div></div></div>
-<div class="w dbody"><ul class="tl">${D.tl.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>
-<p class="lead">${D.lead}</p>
-<div>${D.f.map(f=>`<article class="feat"><div class="fl"><div><div class="time">${f.time} · ${f.tag}</div><h3>${f.t}</h3><div class="jp">${f.j}</div></div><div class="big">${f.big[0]}<small>${f.big[1]}</small></div></div>
-<div class="fr">${f.p.map(x=>`<p>${x}</p>`).join('')}<ul>${f.pts.map(li).join('')}</ul><div class="box">${f.box.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></article>`).join('')}</div>
-${D.free?`<div class="free"><h3>${D.free.t}</h3><ul>${D.free.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
-${D.hotel?`<div class="hotel">${H()}<div><div class="k">오늘의 숙소</div><h3>${D.hotel.n}</h3><p style="color:var(--mute);font-size:14.5px">${D.hotel.a}</p><p>${D.hotel.x}</p></div></div>`:''}
-</div></section>`).join('');
+<div class="w dbody in"><ul class="tl">${D.tl.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><p class="lead">${D.lead}</p></div></section>
+${D.f.map((f,i)=>`<section class="slide" id="day${D.d}-${i+1}" data-t="${f.t}"><div class="w in"><article class="feat">${crumb(D)}<div class="fl"><div><div class="time">${f.time} · ${f.tag}</div><h3>${f.t}</h3><div class="jp">${f.j}</div></div><div class="big">${f.big[0]}<small>${f.big[1]}</small></div></div>
+<div class="fr">${f.p.map(x=>`<p>${x}</p>`).join('')}<ul>${f.pts.map(li).join('')}</ul><div class="box">${f.box.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></article></div></section>`).join('')}
+${D.hotel||D.free?`<section class="slide" id="day${D.d}-stay" data-t="${D.free?'자유시간 · ':''}숙소"><div class="w in"><div class="feat">${crumb(D)}${D.free?`<div class="free"><h3>${D.free.t}</h3><ul>${D.free.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${D.hotel?hotelHTML(D):''}</div></div></section>`:''}`).join(''));
 
-document.getElementById('nav').insertAdjacentHTML('beforeend',DAYS.map(D=>`<a href="#day${D.d}">${D.d}일 ${D.city.split(' ')[0]}</a>`).join('')+'<a href="#journal">견문록</a>');
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')];
+const label=el=>el.dataset.t||el.querySelector('h1,h2')?.textContent||'';
+const dayOf=el=>{const m=el.id.match(/^day(\d)/);return m?DAYS[m[1]-1]:null};
+let cur=0;
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:smooth?'smooth':'instant'})};
+const show=i=>{cur=i;const el=S[i],D=dayOf(el);
+ document.getElementById('pg').innerHTML=`<b>${i+1}</b> / ${S.length} · ${D?D.d+'일차 ':''}${label(el)}`;
+ document.getElementById('pbar').style.width=((i+1)/S.length*100)+'%';
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
+ if(location.hash.slice(1)!==el.id)history.replaceState(null,'','#'+el.id);
+ try{localStorage.setItem(KEY+'-slide',el.id)}catch(e){}
+ document.querySelectorAll('#toc li').forEach((l,k)=>l.classList.toggle('cur',+l.dataset.i===i))};
+let tm;deck.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur||!document.getElementById('pg').textContent)show(i)},60)});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+const menu=document.getElementById('menu'),mb=document.getElementById('mbtn');
+const toggle=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>toggle(menu.hidden));
+document.getElementById('toc').innerHTML=S.map((el,i)=>{const D=dayOf(el),head=el.classList.contains('day')||!D;return `<li data-i="${i}" class="${head?'dh':''}"><button type="button" data-i="${i}">${head?(D?`${D.d}일차 · ${D.date.replace(/ .요일/,'')} ${D.city}`:label(el)):label(el)}</button></li>`}).join('');
+document.getElementById('toc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;toggle(false);go(+b.dataset.i,false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(e.key==='Escape'&&!menu.hidden){toggle(false);return}
+ if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(S.length-1)}});
+const fromHash=()=>{const k=S.findIndex(el=>el.id===location.hash.slice(1));if(k>=0&&k!==cur)go(k,false)};
+addEventListener('hashchange',fromHash);
+addEventListener('resize',()=>go(cur,false));
+let start=S.findIndex(el=>el.id===location.hash.slice(1));
+if(start<0){let saved;try{saved=localStorage.getItem(KEY+'-slide')}catch(e){}start=Math.max(0,S.findIndex(el=>el.id===saved))}
+requestAnimationFrame(()=>{go(start,false);show(start)});
 
 addEventListener('claude:export',e=>e.detail.setRows('#groups',all.map(([id,t,s])=>({'항목':t,'설명':s,'완료':st[id]?'예':'아니오'}))));
 }
