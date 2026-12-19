@@ -19,6 +19,14 @@ html,body{height:100%;overflow:hidden}
 .slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding-bottom:76px;border:0}
 .slide>.in{margin:auto 0;width:100%}
 .slide.day .dhead{flex:1 1 auto;display:flex;align-items:flex-end;min-height:40%}.slide.day .dhead .w{width:100%}.slide.day .dbody{margin:0 auto}
+.ph{margin:0 0 18px;border-radius:8px;overflow:hidden;background:var(--card)}
+.ph img{display:block;width:100%;height:min(38vh,420px);object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--mute);padding:6px 10px;line-height:1.5}
+.ph figcaption a{color:inherit}
+.hotel .ph{grid-column:1/-1;margin:0 0 4px}
+.hotel .ph img{height:min(30vh,320px)}
+.cr{columns:2 300px;gap:28px;padding:0;list-style:none;font-size:14.5px}
+.cr li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
 .crumb{font-size:15px;font-weight:700;color:var(--redink);margin-bottom:6px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:8px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .bar .pg{flex:1;text-align:center;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -182,6 +190,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
   </div>
   <p class="note" style="margin-top:36px">일정은 「제21회 과학교사 학술시찰 일정표(27년 1월)」, 준비 사항은 「참가교사 안내자료」를 바탕으로 했고, 장소 소개는 각 기관 공개 자료를 조사해 정리했습니다. 현장 사정에 따라 일정과 관람 내용은 바뀔 수 있으니 인솔자 안내를 우선하세요.</p>
 </div></section>
+<section class="slide" id="credits"><div class="w in"><div class="sh"><h2>사진 출처</h2><p>위키미디어 공용 · 각 라이선스 조건에 따라 사용</p></div><ul class="cr" id="crl"></ul><p class="note">사진은 화면 크기에 맞게 줄였습니다. 일부 장소(두산에너빌리티, 오사카 가스 과학관, 리켄 BDR, 고즈고등학교, SPring-8, 쓰쿠바대 플라스마연구센터)는 자유 라이선스 사진을 찾지 못해 글로만 소개했습니다.</p></div></section>
 </div>
 <div id="menu" hidden><div class="w"><h2>목차</h2><ol id="toc"></ol></div></div>
 <div class="bar"><button class="btn" id="prev" type="button" aria-label="이전">←</button><button class="btn" id="mbtn" type="button" aria-expanded="false">☰ 목차</button><div class="pg" id="pg"></div><button class="btn nx" id="next" type="button" aria-label="다음">→</button></div>
@@ -380,6 +389,11 @@ const DAYS=[
  ]}
 ];
 
+const CR={"kix": ["User:Ankou1192", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811_(cropped).jpg"], "castle": ["Brandon1122334455", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Osaka_castle_tenshu.jpg"], "dri": ["KishujiRapid", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Disaster_Reduction_and_Human_Renovation_Institution.jpg"], "memorial": ["Vladimir Mokry", "CC0", "https://commons.wikimedia.org/wiki/File:Port_of_Kobe_Earthquake_Memorial_Park_(27324045159).jpg"], "kinkaku": ["Jaycangel", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG"], "shimadzu": ["J o", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shimadzu-Foundation-Memorial-Hall-01.jpg"], "sustaina": ["梅ざらめ", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E9%83%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E7%AC%AC%E4%BA%8C%E5%B7%A5%E5%A0%B4.jpg"], "maglev": ["Morio", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:SCMaglev_and_Railway_Park_Great_Rollingstock_Hall.jpg"], "nsm": ["名古屋太郎", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Nagoya_City_Science_Museum-March_2012.jpg"], "toyota": ["Bariston", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Toyota_tecno_museum.jpg"], "shinkansen": ["MaedaAkihiko", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Series-N700S-J2.jpg"], "kahaku": ["Joyofmuseums", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:National_Museum_of_Nature_and_Science,_Tokyo_-_Joy_of_Museums.jpg"], "jaxa": ["Σ64", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Tsukuba_Space_Center_01.jpg"], "narita": ["Syced", "CC0", "https://commons.wikimedia.org/wiki/File:September_2007_Narita_Airport_4.jpg"], "hilton": ["J o", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hilton_Osaka_20120429-001.jpg"], "marriott": ["JKT-c", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:JR_Central_Towers.jpg"], "keio": ["Aimaimyi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Keio_Plaza_Hotel_-01.jpg"]};
+const PICS={'2-1':'kix','2-3':'castle','4-2':'dri','4-3':'memorial','5-1':'kinkaku','5-2':'shimadzu','5-3':'sustaina','6-1':'maglev','6-2':'nsm','7-1':'toyota','7-2':'shinkansen','7-3':'kahaku','8-1':'jaxa','8-2':'plasma','9-1':'narita'};
+const HPICS={2:'hilton',3:'hilton',4:'hilton',5:'marriott',6:'marriott',7:'keio',8:'keio'};
+const E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fig=(k,alt)=>CR[k]?`<figure class="ph"><img src="img/${k}.jpg" alt="${E(alt)}" loading="lazy" decoding="async"><figcaption>사진: ${E(CR[k][0])} · ${E(CR[k][1])} · <a href="${E(CR[k][2])}">Wikimedia Commons</a></figcaption></figure>`:'';
 const li=x=>{const i=x.indexOf(' : ');return i>0&&i<20?`<li><strong>${x.slice(0,i)}</strong>${x.slice(i+3)}</li>`:`<li>${x}</li>`};
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -397,15 +411,17 @@ const now=new Date(),dep=new Date(2027,0,18),t0=new Date(now.getFullYear(),now.g
 const dd=Math.round((dep-t0)/864e5);
 document.getElementById('dday').textContent=dd>0?`D-${dd}`:dd===0?'D-DAY':dd>-9?`여행 ${1-dd}일차`:'다녀왔어요';
 
-const hotelHTML=D=>`<div class="hotel">${H()}<div><div class="k">오늘의 숙소</div><h3>${D.hotel.n}</h3><p style="color:var(--mute);font-size:15px">${D.hotel.a}</p><p>${D.hotel.x}</p></div></div>`;
+const hotelHTML=D=>`<div class="hotel">${fig(HPICS[D.d],D.hotel.n)}${H()}<div><div class="k">오늘의 숙소</div><h3>${D.hotel.n}</h3><p style="color:var(--mute);font-size:15px">${D.hotel.a}</p><p>${D.hotel.x}</p></div></div>`;
 const crumb=D=>`<div class="crumb">${D.d}일차 · ${D.date} · ${D.city}</div>`;
 document.getElementById('journal').insertAdjacentHTML('beforebegin',DAYS.map(D=>`<section class="slide day" id="day${D.d}" data-t="${D.city}">
 <div class="dhead"><div class="w"><div class="dnum">${D.d}</div><div><div class="meta">${D.date} · ${D.city}</div><h2>${D.sub}</h2></div></div></div>
 <div class="w dbody in"><ul class="tl">${D.tl.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><p class="lead">${D.lead}</p></div></section>
-${D.f.map((f,i)=>`<section class="slide" id="day${D.d}-${i+1}" data-t="${f.t}"><div class="w in"><article class="feat">${crumb(D)}<div class="fl"><div><div class="time">${f.time} · ${f.tag}</div><h3>${f.t}</h3><div class="jp">${f.j}</div></div><div class="big">${f.big[0]}<small>${f.big[1]}</small></div></div>
+${D.f.map((f,i)=>`<section class="slide" id="day${D.d}-${i+1}" data-t="${f.t}"><div class="w in"><article class="feat">${crumb(D)}${fig(PICS[D.d+'-'+(i+1)],f.t)}<div class="fl"><div><div class="time">${f.time} · ${f.tag}</div><h3>${f.t}</h3><div class="jp">${f.j}</div></div><div class="big">${f.big[0]}<small>${f.big[1]}</small></div></div>
 <div class="fr">${f.p.map(x=>`<p>${x}</p>`).join('')}<ul>${f.pts.map(li).join('')}</ul><div class="box">${f.box.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></article></div></section>`).join('')}
 ${D.hotel||D.free?`<section class="slide" id="day${D.d}-stay" data-t="${D.free?'자유시간 · ':''}숙소"><div class="w in"><div class="feat">${crumb(D)}${D.free?`<div class="free"><h3>${D.free.t}</h3><ul>${D.free.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${D.hotel?hotelHTML(D):''}</div></div></section>`:''}`).join(''));
 
+const NAMES={kix:'간사이국제공항',castle:'오사카성',dri:'사람과 방재 미래센터',memorial:'고베항 지진 메모리얼 파크',kinkaku:'금각사',shimadzu:'시마즈제작소 창업기념관',sustaina:'남부 클린센터(서스테이나 교토)',maglev:'리니어 철도관',nsm:'나고야시 과학관',toyota:'토요타 산업기술기념관',shinkansen:'N700S 신칸센',kahaku:'국립과학박물관',jaxa:'JAXA 쓰쿠바 우주센터',plasma:'GAMMA 10',narita:'나리타국제공항',hilton:'힐튼 오사카',marriott:'JR 센트럴 타워즈(나고야 메리어트)',keio:'게이오 플라자 호텔'};
+document.getElementById('crl').innerHTML=Object.keys(CR).map(k=>`<li><b>${NAMES[k]||k}</b><br>${E(CR[k][0])} · ${E(CR[k][1])} · <a href="${E(CR[k][2])}">원본 보기</a></li>`).join('');
 const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.slide')];
 const label=el=>el.dataset.t||el.querySelector('h1,h2')?.textContent||'';
 const dayOf=el=>{const m=el.id.match(/^day(\d)/);return m?DAYS[m[1]-1]:null};
