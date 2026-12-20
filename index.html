@@ -37,11 +37,16 @@ html,body{height:100%;overflow:hidden}
 #menu{position:fixed;inset:0 0 64px 0;z-index:8;background:var(--bg);overflow-y:auto;padding:28px 0}
 #menu[hidden]{display:none}
 #menu h2{font-size:28px;margin-bottom:14px}
-#menu ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 28px}
-#menu li button{width:100%;text-align:start;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;color:var(--ink);cursor:pointer}
-#menu li button:hover,#menu li button:focus-visible{color:var(--redink);outline:none}
-#menu li.dh button{font-weight:900;border-bottom:2px solid var(--ink);margin-top:10px}
-#menu li.cur button{color:var(--redink);font-weight:700}
+#toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.tg{background:var(--card);border-radius:8px;padding:14px 16px 8px}
+.tg h3{font-family:"Noto Sans KR",sans-serif;font-size:17px;font-weight:900;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.tg h3 span{font:900 26px/1 "Noto Serif KR",serif;color:var(--redink)}
+.tg h3 small{font-size:13.5px;font-weight:500;color:var(--mute)}
+.tg ol{list-style:none;margin:0;padding:0}
+.tg button{width:100%;text-align:start;font:inherit;font-size:15.5px;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;min-height:44px;color:var(--ink);cursor:pointer;display:flex;gap:10px}
+.tg button b{color:var(--mute);font-weight:500;min-width:1.6em;font-variant-numeric:tabular-nums}
+.tg button:hover,.tg button:focus-visible{color:var(--redink);outline:none}
+.tg li.cur button{color:var(--redink);font-weight:700}
 .hint{font-size:14px;opacity:.85;margin-top:22px}
 h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
 a{color:var(--redink)}
@@ -202,7 +207,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
 </div></section>
 <section class="slide" id="credits"><div class="w in"><div class="sh"><h2>사진 출처</h2><p>위키미디어 공용 · 각 라이선스 조건에 따라 사용</p></div><ul class="cr" id="crl"></ul><p class="note">사진은 화면 크기에 맞게 줄였습니다. 일부 장소(두산에너빌리티, 오사카 가스 과학관, 리켄 BDR, 고즈고등학교, SPring-8, 쓰쿠바대 플라스마연구센터)는 자유 라이선스 사진을 찾지 못해 글로만 소개했습니다.</p></div></section>
 </div>
-<div id="menu" hidden><div class="w"><h2>목차</h2><ol id="toc"></ol></div></div>
+<div id="menu" hidden><div class="w"><h2>목차</h2><div id="toc"></div></div></div>
 <div class="bar"><button class="btn" id="prev" type="button" aria-label="이전">←</button><button class="btn" id="mbtn" type="button" aria-expanded="false">☰ 목차</button><div class="pg" id="pg"></div><button class="btn nx" id="next" type="button" aria-label="다음">→</button></div>
 
 <script>
@@ -451,14 +456,17 @@ const show=i=>{cur=i;const el=S[i],D=dayOf(el);
  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
  if(location.hash.slice(1)!==el.id)history.replaceState(null,'','#'+el.id);
  try{localStorage.setItem(KEY+'-slide',el.id)}catch(e){}
- document.querySelectorAll('#toc li').forEach((l,k)=>l.classList.toggle('cur',+l.dataset.i===i))};
+ document.querySelectorAll('#toc li').forEach(l=>l.classList.toggle('cur',+l.dataset.i===i))};
 let tm;deck.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur||!document.getElementById('pg').textContent)show(i)},60)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
 const menu=document.getElementById('menu'),mb=document.getElementById('mbtn');
 const toggle=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
 mb.addEventListener('click',()=>toggle(menu.hidden));
-document.getElementById('toc').innerHTML=S.map((el,i)=>{const D=dayOf(el),head=el.classList.contains('day')||!D;return `<li data-i="${i}" class="${head?'dh':''}"><button type="button" data-i="${i}">${head?(D?`${D.d}일차 · ${D.date.replace(/ .요일/,'')} ${D.city}`:label(el)):label(el)}</button></li>`}).join('');
+{const G=[{h:'시작하기',n:'',sub:'표지 · 준비 · 날씨',ix:[]}];
+S.forEach((el,i)=>{const D=dayOf(el);if(D){if(el.classList.contains('day'))G.push({n:D.d,h:D.city,sub:D.date.replace(/ .요일/,''),ix:[]});G[G.length-1].ix.push(i)}else if(i<3||!G.some(g=>g.end)){if(i<3)G[0].ix.push(i);else{G.push({h:'마무리',n:'',sub:'견문록 · 사진 출처',ix:[i],end:1})}}else G[G.length-1].ix.push(i)});
+const nm=(el,i)=>{const D=dayOf(el);return el.classList.contains('day')?'하루 일정 한눈에':el.id.endsWith('-stay')?(D.free?'자유시간 · 숙소':'오늘의 숙소'):label(el)};
+document.getElementById('toc').innerHTML=G.map(g=>`<section class="tg"><h3>${g.n?`<span>${g.n}</span>`:''}${g.n?'일차 · ':''}${g.h} <small>${g.sub}</small></h3><ol>${g.ix.map(i=>`<li data-i="${i}"><button type="button" data-i="${i}"><b>${i+1}</b>${nm(S[i],i)}</button></li>`).join('')}</ol></section>`).join('')}
 document.getElementById('toc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;toggle(false);go(+b.dataset.i,false)});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
  if(e.key==='Escape'&&!menu.hidden){toggle(false);return}
