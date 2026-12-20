@@ -67,7 +67,16 @@ section{padding:48px 0}
 /* prep */
 .prog{height:12px;background:var(--card);border-radius:6px;overflow:hidden;margin:6px 0 4px}
 .prog i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:22px}
+.groups{margin-top:14px}
+.groups .grp{display:none}.groups .grp.act{display:block}
+.grp .its{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs button{font:inherit;font-size:15.5px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button small{font-weight:500;color:var(--mute);margin-left:6px}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tabs button[aria-selected=true] small{color:#fff}
+.tabs button.done small::after{content:" ✓"}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .grp{background:var(--card);border-radius:8px;padding:22px 24px 12px}
 .grp h3{font-size:22px;margin-bottom:2px}
 .grp .when{font-size:15px;color:var(--redink);font-weight:700;margin-bottom:8px}
@@ -172,6 +181,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
   <div class="sh"><h2>출발 전 준비 체크</h2><p>안내자료(2026.12.11.) 기준 · 체크 내용은 이 기기 브라우저에 저장됩니다</p></div>
   <div class="prog"><i id="bar"></i></div>
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span id="cnt"></span><button class="btn" id="reset" type="button">체크 모두 해제</button></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="준비 시기"></div>
   <div class="groups" id="groups"></div>
 </div></section>
 <section class="slide" id="weather"><div class="w in">
@@ -398,14 +408,22 @@ const li=x=>{const i=x.indexOf(' : ');return i>0&&i<20?`<li><strong>${x.slice(0,
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
-document.getElementById('groups').innerHTML=PREP.map(g=>`<div class="grp"><h3>${g.h}</h3><div class="when">${g.w}</div>${g.items.map(([id,t,s])=>`<label class="it${st[id]?' on':''}" for="c-${id}"><input type="checkbox" id="c-${id}" data-k="${id}"${st[id]?' checked':''}><span>${t}<small>${s}</small></span></label>`).join('')}</div>`).join('');
+document.getElementById('groups').innerHTML=PREP.map((g,gi)=>`<div class="grp" role="tabpanel" id="g${gi}"><h3>${g.h}</h3><div class="when">${g.w}</div><div class="its">${g.items.map(([id,t,s])=>`<label class="it${st[id]?' on':''}" for="c-${id}"><input type="checkbox" id="c-${id}" data-k="${id}"${st[id]?' checked':''}><span>${t}<small>${s}</small></span></label>`).join('')}</div></div>`).join('');
 document.getElementById('wx').innerHTML=WX.map(([c,h,l])=>`<div><small>${c}</small><b>${h}° / ${l}°</b></div>`).join('');
 
 const all=PREP.flatMap(g=>g.items);
+const tabs=document.getElementById('tabs');
+const drawTabs=()=>{tabs.querySelectorAll('button').forEach((b,gi)=>{const it=PREP[gi].items,n=it.filter(i=>st[i[0]]).length;b.querySelector('small').textContent=`${n}/${it.length}`;b.classList.toggle('done',n===it.length)})};
+let tab;try{tab=+localStorage.getItem(KEY+'-tab')}catch(e){}
+if(!(tab>=0&&tab<PREP.length)){tab=PREP.findIndex(g=>g.items.some(i=>!st[i[0]]));if(tab<0)tab=0}
+tabs.innerHTML=PREP.map((g,gi)=>`<button type="button" role="tab" id="t${gi}" aria-controls="g${gi}" data-g="${gi}">${g.h}<small></small></button>`).join('');
+const pick=gi=>{tab=gi;tabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k===gi);b.tabIndex=k===gi?0:-1});document.querySelectorAll('#groups .grp').forEach((g,k)=>g.classList.toggle('act',k===gi));try{localStorage.setItem(KEY+'-tab',gi)}catch(e){}};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.g)});
+pick(tab);
 const upd=()=>{const n=all.filter(i=>st[i[0]]).length,p=Math.round(n/all.length*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';document.getElementById('cnt').textContent=`${all.length}개 중 ${n}개 완료`};
-document.getElementById('groups').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;e.target.closest('.it').classList.toggle('on',e.target.checked);save();upd()});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('#groups input').forEach(i=>{i.checked=false;i.closest('.it').classList.remove('on')});upd()});
-upd();
+document.getElementById('groups').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;e.target.closest('.it').classList.toggle('on',e.target.checked);save();upd();drawTabs()});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();document.querySelectorAll('#groups input').forEach(i=>{i.checked=false;i.closest('.it').classList.remove('on')});upd();drawTabs()});
+upd();drawTabs();
 
 const now=new Date(),dep=new Date(2027,0,18),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const dd=Math.round((dep-t0)/864e5);
