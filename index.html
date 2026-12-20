@@ -16,9 +16,9 @@ html,body{height:100%;overflow:hidden}
 #deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 #deck::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
-.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding-bottom:76px;border:0}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding-bottom:128px;border:0}
 .slide>.in{margin:auto 0;width:100%}
-.slide.day .dhead{flex:1 1 auto;display:flex;align-items:flex-end;min-height:40%}.slide.day .dhead .w{width:100%}.slide.day .dbody{margin:0 auto}
+.slide.day .dhead{flex:0 0 auto;display:flex;align-items:flex-end;min-height:34vh}.slide.day .dhead .w{width:100%}.slide.day .dbody{margin:0 auto}
 .ph{margin:0 0 18px;border-radius:8px;overflow:hidden;background:var(--card)}
 .ph img{display:block;width:100%;height:min(38vh,420px);object-fit:cover}
 .ph figcaption{font-size:13px;color:var(--mute);padding:6px 10px;line-height:1.5}
@@ -28,13 +28,19 @@ html,body{height:100%;overflow:hidden}
 .cr{columns:2 300px;gap:28px;padding:0;list-style:none;font-size:14.5px}
 .cr li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
 .crumb{font-size:15px;font-weight:700;color:var(--redink);margin-bottom:6px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:8px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .bar .pg{flex:1;text-align:center;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .pg b{color:var(--redink)}
+.jump{flex:1 0 100%;order:-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:safe center;padding-bottom:2px}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;font:inherit;font-size:14.5px;font-weight:700;min-height:38px;min-width:44px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.jump button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.jump button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:1100px){.jump{flex:0 1 auto;order:0}.bar .pg{flex:1 1 0}}
 .bar .btn{min-width:44px;font-weight:700}
 .bar .nx{background:var(--red);color:#fff;border-color:var(--red)}
 .pbar{position:fixed;left:0;top:0;height:4px;background:var(--red);z-index:10;width:0;transition:width .25s}
-#menu{position:fixed;inset:0 0 64px 0;z-index:8;background:var(--bg);overflow-y:auto;padding:28px 0}
+#menu{position:fixed;inset:0 0 118px 0;z-index:8;background:var(--bg);overflow-y:auto;padding:28px 0}
 #menu[hidden]{display:none}
 #menu h2{font-size:28px;margin-bottom:14px}
 #toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
@@ -208,7 +214,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13.5px}
 <section class="slide" id="credits"><div class="w in"><div class="sh"><h2>사진 출처</h2><p>위키미디어 공용 · 각 라이선스 조건에 따라 사용</p></div><ul class="cr" id="crl"></ul><p class="note">사진은 화면 크기에 맞게 줄였습니다. 일부 장소(두산에너빌리티, 오사카 가스 과학관, 리켄 BDR, 고즈고등학교, SPring-8, 쓰쿠바대 플라스마연구센터)는 자유 라이선스 사진을 찾지 못해 글로만 소개했습니다.</p></div></section>
 </div>
 <div id="menu" hidden><div class="w"><h2>목차</h2><div id="toc"></div></div></div>
-<div class="bar"><button class="btn" id="prev" type="button" aria-label="이전">←</button><button class="btn" id="mbtn" type="button" aria-expanded="false">☰ 목차</button><div class="pg" id="pg"></div><button class="btn nx" id="next" type="button" aria-label="다음">→</button></div>
+<div class="bar"><button class="btn" id="prev" type="button" aria-label="이전">←</button><button class="btn" id="mbtn" type="button" aria-expanded="false">☰ 목차</button><nav class="jump" id="jump" aria-label="장 바로가기"></nav><div class="pg" id="pg"></div><button class="btn nx" id="next" type="button" aria-label="다음">→</button></div>
 
 <script>
 {
@@ -456,7 +462,12 @@ const show=i=>{cur=i;const el=S[i],D=dayOf(el);
  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
  if(location.hash.slice(1)!==el.id)history.replaceState(null,'','#'+el.id);
  try{localStorage.setItem(KEY+'-slide',el.id)}catch(e){}
+ document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',+b.dataset.i===JS.filter(x=>x<=i).pop()));const ob=document.querySelector('#jump .on');ob&&ob.scrollIntoView({block:'nearest',inline:'center'});
  document.querySelectorAll('#toc li').forEach(l=>l.classList.toggle('cur',+l.dataset.i===i))};
+const JL=[['시작',0]].concat(DAYS.map(D=>[D.d+'일 '+D.city.split(/[ ·→]/)[0],S.findIndex(el=>el.id==='day'+D.d)]),[['견문록',S.findIndex(el=>el.id==='journal')]]);
+const JS=JL.map(x=>x[1]);
+document.getElementById('jump').innerHTML=JL.map(([t,i])=>`<button type="button" data-i="${i}">${t}</button>`).join('');
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;toggle(false);go(+b.dataset.i,false)});
 let tm;deck.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur||!document.getElementById('pg').textContent)show(i)},60)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
 document.getElementById('next').addEventListener('click',()=>go(cur+1));
